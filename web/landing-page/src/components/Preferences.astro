@@ -1,0 +1,133 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  panel: 'commands' | 'settings';
+}
+const { panel } = Astro.props;
+const commands = [
+  ['Open or cycle', 'Alt', 'V'],
+  ['Select clip', '←', '→'],
+  ['Filter by date', 'Alt', 'D'],
+  ['Search history', 'Alt', 'F'],
+  ['Clear history', 'Alt', 'X'],
+  ['Paste and close', 'Enter'],
+  ['Cancel', 'Esc'],
+];
+const groups = [
+  {
+    title: 'Privacy and retention',
+    options: [
+      ['Keep only today’s history', false],
+      ['Clear history on shutdown', true],
+      ['Ignore sensitive content', true],
+      ['History limit', 50],
+    ],
+  },
+  {
+    title: 'Behavior',
+    options: [
+      ['Paste on confirm', true],
+      ['Skip duplicate clips', true],
+      ['Move selected clip to top', false],
+    ],
+  },
+];
+---
+<figure class="panel preferences" data-reveal aria-label={panel === 'commands' ? 'Example shortcuts' : 'Example settings'}>
+  <figcaption>{panel === 'commands' ? 'Commands' : 'Settings'} <span>Esc</span></figcaption>
+  {panel === 'commands' ? (
+    <>
+      {commands.map(([label, ...keys], index) => (
+        <div class="item">
+          {label}
+          {label === 'Clear history' && <small>Hold</small>}
+          <span class:list={['keys', { shortcut: index === 0 }]}>{keys.map(key => <kbd>{key}</kbd>)}</span>
+        </div>
+      ))}
+      <div class="warning"><Icon name="lock" size={14} /> Hold Alt + X to confirm clearing history.</div>
+    </>
+  ) : (
+    groups.map(({ title, options }) => (
+      <div class="group">
+        <h3>{title}</h3>
+        {options.map(([label, value]) => (
+          <div class="item">
+            {label}
+            {typeof value === 'number'
+              ? <span class="limit">− <b>{value}</b> +</span>
+              : <span class:list={['switch', { on: value }]} role="img" aria-label={value ? 'On' : 'Off'} />}
+          </div>
+        ))}
+      </div>
+    ))
+  )}
+</figure>
+<style>
+  .preferences { padding: 1.6em; font-size: clamp(.875rem, 1.1vw, 1rem); letter-spacing: -.015em }
+  figcaption, .item, .keys, .warning { display: flex; align-items: center }
+  figcaption {
+    font-size: 1.125em;
+    font-weight: 500;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff14;
+    padding-bottom: 1em;
+    margin-bottom: .5em;
+  }
+  figcaption span, h3 { color: var(--secondary); font: .8em var(--mono) }
+  .item { min-height: 3em; font-size: .95em; gap: .4em; flex-wrap: wrap }
+  .item > span { margin-left: auto }
+  .item small { color: #f5c095; margin-left: auto; font: .8em var(--mono) }
+  .item small + span { margin-left: .35em }
+  .keys, .warning { gap: .5em }
+  .warning {
+    margin-top: .9em;
+    border-top: 1px solid #ffffff14;
+    padding-top: 1em;
+    font-size: .875em;
+    color: var(--secondary);
+  }
+  .warning :global(svg) { color: #f5c095 }
+  h3 { margin: 1.3em 0 .4em }
+  .group + .group { margin-top: .8em }
+  .group .item { min-height: 2.8em }
+  .switch {
+    display: flex;
+    width: 2.4em;
+    border-radius: 1em;
+    background: #444b55;
+    padding: .2em;
+  }
+  .switch::after {
+    content: '';
+    width: .95em;
+    height: .95em;
+    border-radius: 50%;
+    background: #d8dde4;
+  }
+  .on { background: var(--accent); justify-content: flex-end }
+  .on::after { background: #121922 }
+  .limit {
+    font: .875em var(--mono);
+    color: var(--secondary);
+    display: flex;
+    gap: .75em;
+    padding: .32em .65em;
+    border: 1px solid #404650;
+    border-radius: .5em;
+  }
+  b { font-weight: 450; color: var(--text) }
+  @media (prefers-reduced-motion: no-preference) {
+    .in-view .shortcut kbd { animation: press 400ms var(--ease-out) 600ms }
+    .in-view .shortcut kbd + kbd { animation-delay: 680ms }
+    @keyframes press {
+      35% { transform: translateY(2px); background: #344458; box-shadow: inset 0 0 0 1px #6587ae }
+    }
+    .in-view .on { animation: enable 250ms ease 600ms backwards }
+    .in-view .on::after { animation: toggle 250ms var(--ease-out) 600ms backwards }
+    @keyframes enable { from { background-color: #444b55 } }
+    @keyframes toggle { from { transform: translateX(-1.05em); background-color: #d8dde4 } }
+  }
+  @media (max-width: 48rem) {
+    .preferences { font-size: clamp(.79rem, 3.6vw, 1rem); padding: 1.35em }
+  }
+</style>
