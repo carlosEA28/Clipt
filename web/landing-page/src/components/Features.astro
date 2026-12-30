@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+import Preferences from './Preferences.astro';
+
+const results = ['git rebase -i HEAD~4 --autosquash', 'git stash pop', 'git log --oneline -5'];
+const days = ['23', '24', '25', '26'];
+---
+<div class="container">
+  <section class="row filters" id="how-it-works" aria-label="How it works">
+    <article>
+      <div class="heading">
+        <h2>Search by text</h2>
+        <span><kbd>Alt</kbd> <kbd>F</kbd></span>
+      </div>
+      <p>Type a word from a command, link or note. Press Enter to paste the selected match.</p>
+      <figure class="panel filter" aria-label="Search results for git">
+        <div class="search">
+          <Icon name="search" size={17} />
+          <span>git</span>
+          <small>Esc</small>
+        </div>
+        {results.map((result, i) => (
+          <div class:list={['result', { selected: i === 0 }]}>
+            {result}
+            {i === 0 && <Icon name="enter" size={15} />}
+          </div>
+        ))}
+        <figcaption>↑ ↓ select <span>Enter paste</span><small>3 results</small></figcaption>
+      </figure>
+    </article>
+    <article>
+      <div class="heading">
+        <h2>Filter by day</h2>
+        <span><kbd>Alt</kbd> <kbd>D</kbd></span>
+      </div>
+      <p>Remember when you copied it? Pick a day to browse just the clips you saved then.</p>
+      <figure class="panel filter" aria-label="Date filter with December 25 selected">
+        <div class="date-title"><Icon name="calendar" />Filter by date <small>Esc</small></div>
+        <div class="days">
+          {days.map(day => <div class:list={{ selected: day === '25' }}>{day}<span>Dec</span></div>)}
+        </div>
+        <figcaption>← → select <span>Enter apply</span><small>Esc back</small></figcaption>
+      </figure>
+    </article>
+  </section>
+  <section class="row" id="shortcuts">
+    <div class="copy">
+      <h2>Set your own shortcuts.</h2>
+      <p>Start with Alt + V or choose a shortcut that fits your setup. You can reassign every action in Settings.</p>
+      <h3><Icon name="enter" size={20} /> Paste on release</h3>
+      <p>Release Alt to paste and close the carousel, or use Enter when you want to confirm the selection.</p>
+    </div>
+    <Preferences panel="commands" />
+  </section>
+  <section class="row" id="privacy">
+    <div class="copy">
+      <h2>Choose what stays.</h2>
+      <p>Keep clips in memory to clear them on shutdown, or save them locally in SQLite to pick up where you left off.</p>
+      <h3><Icon name="shield" size={20} /> Keep sensitive clips out</h3>
+      <p>Skip sensitive content from password managers. Set a history limit and remove duplicate entries automatically.</p>
+    </div>
+    <Preferences panel="settings" />
+  </section>
+</div>
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: min(8.75vw, 7.875rem);
+    padding-block: 6.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .filters { padding-top: 5.5rem; align-items: stretch }
+  article { display: flex; flex-direction: column }
+  .heading, .heading span, h3, .search, .date-title, .result, figcaption {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+  }
+  .heading { flex-wrap: wrap; justify-content: space-between }
+  .heading span { gap: .375rem }
+  .heading h2 { font-size: clamp(1.65rem, 2.5vw, 2.25rem) }
+  .filters p { margin: .875rem 0 2.25rem }
+  .filter {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: clamp(.8rem, 1.1vw, 1rem);
+    padding: 1.125em;
+    height: 14.875em;
+    color: #c3cad3;
+  }
+  .search, .date-title { height: 2.65em; color: var(--text) }
+  .date-title { font-family: Geist, sans-serif }
+  .search {
+    padding: 0 .625em;
+    border: 1px solid #404955;
+    border-radius: .5em;
+    background: #101319;
+    margin-bottom: .5em;
+  }
+  .search span { border-right: 1px solid var(--accent); padding-right: 2px }
+  small { margin-left: auto; color: var(--secondary); font: .8em var(--mono) }
+  .result {
+    justify-content: space-between;
+    font-size: .935em;
+    letter-spacing: -.045em;
+    padding: 0 .625em;
+    height: 2.3em;
+    border-radius: .4em;
+  }
+  .days { display: flex; gap: .75em; margin-block: .5em 1.125em; flex: 1 }
+  .days div {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: .25em;
+    font-size: 1.45em;
+    border-radius: .45em;
+    border: 1px solid transparent;
+  }
+  .days div:not(.selected) {
+    border-color: #39414b;
+    background: #21262d;
+    color: var(--text);
+  }
+  .days span { font-size: .6em; color: var(--secondary) }
+  .days .selected span { color: inherit }
+  figcaption {
+    margin-top: auto;
+    border-top: 1px solid #ffffff14;
+    padding-top: .85em;
+    font-size: .8em;
+    color: var(--secondary);
+  }
+  figcaption small { font-size: 1em }
+  .copy p { max-width: 26em; margin-top: 1em }
+  h3 {
+    border-top: 1px solid var(--line);
+    margin-top: 2em;
+    padding-top: 1.5em;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -.035em;
+  }
+  h3 :global(svg) { color: var(--accent) }
+  h3 + p { font-size: 1rem; margin-top: .75rem; max-width: 27em }
+  @media (min-width: 48.01rem) {
+    #privacy .copy { order: 1 }
+  }
+  @media (max-width: 76rem) {
+    .row { gap: 5vw; padding-block: 5rem }
+  }
+  @media (max-width: 56rem) {
+    .filter { font-size: .77rem }
+    .heading h2 { font-size: 1.5rem }
+  }
+  @media (max-width: 48rem) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: 4rem }
+    .filters { gap: 4rem }
+    .filters p { margin-bottom: 1.5rem }
+    .filter { font-size: clamp(.675rem, 3.5vw, 1rem); height: auto; min-height: 14.875em }
+    .result { height: auto; min-height: 2.3em; overflow-wrap: anywhere }
+    .days { min-height: 5.8em; gap: .5em }
+    figcaption { flex-wrap: wrap }
+    .heading h2 { font-size: clamp(1.45rem, 6.6vw, 2rem) }
+    h2 { max-width: 12ch; font-size: 2.25rem }
+    h3 { margin-top: 1.25em; padding-top: 1.25em; font-size: 1.2rem }
+    h3 + p { font-size: .9375rem }
+  }
+</style>

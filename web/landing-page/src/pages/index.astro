@@ -1,16 +1,163 @@
 ---
----
+import Icon from '../components/Icon.astro';
+import Carousel from '../components/Carousel.astro';
+import Features from '../components/Features.astro';
+import '../styles/global.css';
 
+const repository = 'https://github.com/carlosEA28/Clipt';
+const links = [
+  ['How it works', '#how-it-works'],
+  ['Shortcuts', '#shortcuts'],
+  ['Privacy', '#privacy'],
+];
+---
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Clipt is a keyboard-first clipboard manager for Linux. Search your clipboard history, filter by date, and paste without leaving your app." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Clipt — Clipboard manager for Linux</title>
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top"><img src="/favicon.svg" alt="" width="28" height="28" />Clipt</a>
+      <nav aria-label="Main">
+        {links.map(([label, href]) => <a href={href}>{label}</a>)}
+      </nav>
+      <a class="github" aria-label="GitHub" href={repository}><Icon name="github" /> GitHub <Icon name="external" size={14} /></a>
+      <button type="button" aria-label="Menu" popovertarget="mobile-nav"><Icon name="menu" size={21} /></button>
+      <nav id="mobile-nav" aria-label="Mobile" popover>
+        {links.map(([label, href]) => <a href={href}>{label}</a>)}
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Paste from the past.</h1>
+        <p>Clipt is a keyboard-first clipboard manager for Linux. Cycle through your history and paste without leaving the app you’re in.</p>
+        <a class="button" href={repository}><Icon name="download" size={20} /> Install for Linux</a>
+        <Carousel />
+      </section>
+      <Features />
+      <section class="install">
+        <img class="wave" src="/wave.svg" alt="" loading="lazy" />
+        <h2>Get Clipt for Linux.</h2>
+        <p>Built for Wayland and Hyprland.</p>
+        <a class="button" href={repository}><Icon name="github" size={20} /> View on GitHub</a>
+      </section>
+    </main>
+    <footer class="container">
+      <a class="brand" href="#top"><img src="/favicon.svg" alt="" width="23" height="23" />Clipt</a>
+      <a href="#top">Back to top <Icon name="up" size={16} /></a>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLElement>('#mobile-nav');
+      menu?.addEventListener('click', (event) => {
+        if (event.target instanceof HTMLAnchorElement) menu.hidePopover();
+      });
+    </script>
+  </body>
 </html>
+
+<style>
+  header, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--secondary);
+    font-size: 0.9375rem;
+  }
+  header {
+    width: min(81%, 73rem);
+    margin-inline: auto;
+    height: 5.5rem;
+  }
+  nav:not([popover]) {
+    display: flex;
+    gap: 2.25rem;
+  }
+  button, #mobile-nav { display: none }
+  .github, .brand { color: var(--text) }
+  .brand { font-weight: 650; font-size: 1.5rem; letter-spacing: -0.045em }
+  .hero, .install { text-align: center }
+  .hero { padding-top: clamp(4.5rem, 6.2vw, 6rem) }
+  h1 {
+    font-size: clamp(3rem, 6.15vw, 5.55rem);
+    text-wrap: balance;
+    padding-inline: 1rem;
+  }
+  h1::after {
+    content: '';
+    display: inline-block;
+    width: .065em;
+    height: .89em;
+    margin-left: .15em;
+    vertical-align: -.08em;
+    background: var(--accent);
+  }
+  .hero p, .install p {
+    max-width: 33em;
+    margin: 1.25rem auto 1.875rem;
+    padding-inline: 1rem;
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    text-wrap: pretty;
+  }
+  .install {
+    position: relative;
+    isolation: isolate;
+    padding: 6.25rem 0 7rem;
+  }
+  .install .wave {
+    inset: 0;
+    height: 100%;
+    mask-image: linear-gradient(90deg, black, transparent 40% 60%, black);
+    opacity: .44;
+  }
+  .install h2 { font-size: clamp(2.1rem, 4.1vw, 3.75rem) }
+  footer { border-top: 1px solid var(--line); min-height: 6.75rem }
+  footer .brand { font-size: 1.25rem }
+  @media (prefers-reduced-motion: no-preference) {
+    h1::after { animation: blink 1s steps(1) 4 }
+    @keyframes blink { 50% { opacity: .3 } }
+  }
+  @media (max-width: 48rem) {
+    header { width: calc(100% - 2.5rem); height: 4.5rem; gap: 1rem }
+    .brand { font-size: 1.25rem }
+    .github { margin-left: auto }
+    nav:not([popover]) { display: none }
+    button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      color: var(--text);
+      background: transparent;
+      border: none;
+    }
+    #mobile-nav:popover-open {
+      display: grid;
+      margin: 0;
+      inset: 4rem 1.25rem auto auto;
+      padding: .5rem;
+      border: 1px solid #39404a;
+      border-radius: .75rem;
+      background: #191d23;
+      box-shadow: 0 12px 28px #0009;
+    }
+    #mobile-nav a { padding: .875rem 1.5rem }
+    .hero { padding-top: 3rem }
+    h1 { max-width: 10em; margin: auto; font-size: clamp(2.75rem, 11.2vw, 4rem) }
+    .hero p { max-width: 27em; margin-block: 1rem 1.5rem }
+    .install { padding: 5rem 0 }
+    footer { min-height: 5rem; flex-wrap: wrap }
+  }
+  @media (max-width: 18rem) {
+    header { width: calc(100% - 32px); gap: 12px }
+    .github { font-size: 0; gap: 0 }
+    .github :global(svg:last-child) { display: none }
+    h1 { font-size: 16vw }
+    #mobile-nav { inset-inline: 1rem }
+  }
+</style>

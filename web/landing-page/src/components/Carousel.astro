@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+---
+<figure class="stage" aria-label="Clipt carousel showing the second item in a clipboard history of 25">
+  <img class="wave" src="/wave.svg" alt="" />
+  <div class="panel carousel">
+    <div class="status">
+      <span><Icon name="clipboard" size={16} /> Clipboard</span>
+      <span>2 / 25</span>
+    </div>
+    <div class="preview">
+      <Icon name="left" size={21} />
+      <code>git rebase -i HEAD~4 --autosquash</code>
+      <span class="selected"><Icon name="right" size={21} /></span>
+    </div>
+    <div class="commands">
+      <span>Commands</span><span>Date</span><span>Search</span><span>Settings</span><span>Clear</span>
+    </div>
+  </div>
+  <figcaption>
+    <span><kbd>Alt</kbd><kbd>V</kbd> Open</span>
+    <span><kbd aria-label="Left arrow"><Icon name="left" /></kbd><kbd class="selected" aria-label="Right arrow"><Icon name="right" /></kbd> Cycle</span>
+    <span><kbd>Enter</kbd> Paste</span>
+  </figcaption>
+</figure>
+<style>
+  .stage {
+    isolation: isolate;
+    position: relative;
+    margin-top: 6.75rem;
+    padding-bottom: 4.75rem;
+    font-size: 1rem;
+  }
+  .wave {
+    top: -7rem;
+    height: calc(100% + 4.5rem);
+    mask-image: linear-gradient(90deg, black, #000a 24%, #0005 50%, #000a 76%, black);
+  }
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: -8rem 0 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 44% 49%, #669ddd33, transparent);
+  }
+  .carousel {
+    width: min(38rem, 100% - 2.5rem);
+    margin-inline: auto;
+    padding: 1.1em 1.25em .9em;
+    border-radius: 1.25em;
+    background: linear-gradient(116deg, #2b323b, #1a2028);
+    box-shadow: 0 20px 55px #0009, 0 0 60px #659edf1f, inset 0 1px 0 #ffffff12;
+  }
+  .status, .preview, .commands, figcaption, span { display: flex; align-items: center }
+  .status, .preview { justify-content: space-between }
+  .status { color: var(--secondary); font: .8em var(--mono) }
+  .status span { gap: .6em }
+  .preview { padding: 1.45em 0; color: var(--secondary) }
+  code { color: var(--text); font: 1.125em var(--mono); letter-spacing: -.045em }
+  .preview > :first-child { margin-inline: .55em }
+  .preview span { justify-content: center; width: 2.375em; height: 2.375em; border-radius: .55em }
+  .commands {
+    border-top: 1px solid #ffffff12;
+    gap: 1.6em;
+    padding-top: .9em;
+    color: #b6c0ce;
+    font-size: .875em;
+  }
+  .commands span:last-child { margin-left: auto }
+  figcaption {
+    justify-content: center;
+    margin-top: 5.25rem;
+    color: #b8c0cb;
+    font-size: .94em;
+    gap: 2em;
+  }
+  figcaption span { gap: .5em }
+  figcaption span + span { border-left: 1px solid var(--line); padding-left: 2em }
+  kbd { font-size: 1em; min-height: 2.85em; min-width: 2.85em; padding: 0 .9em; border-radius: .6em }
+  kbd:last-of-type { margin-right: .35em }
+  @media (prefers-reduced-motion: no-preference) {
+    .wave { animation: ripple 4s ease-in-out }
+    @keyframes ripple {
+      0% { opacity: .35; transform: scaleY(.81) }
+      55% { transform: scaleY(1.04) }
+    }
+    .carousel { animation: open 500ms var(--ease-out) }
+    @keyframes open { from { opacity: 0; transform: scale(.96) translateY(8px) } }
+  }
+  @media (max-width: 48rem) {
+    .stage { margin-top: 4.5rem; padding-bottom: 3.5rem; font-size: clamp(.68rem, 2.9vw, 1rem) }
+    .wave { top: -4rem; height: calc(100% + 3rem) }
+    .stage::after { inset-block: -4rem 1rem; background: radial-gradient(ellipse 70% 48%, #669ddd40, transparent) }
+    .carousel { max-width: 32rem; padding-inline: 1em }
+    .preview > :first-child { margin: 0 .25em }
+    code { font-size: clamp(.625rem, 3.2vw, 1rem) }
+    .commands { gap: .9em; font-size: 1em; flex-wrap: wrap }
+    figcaption { margin-top: 3.5rem; flex-wrap: wrap; gap: 1em; font-size: clamp(.67rem, 2.88vw, .9rem) }
+    figcaption span { gap: .3em }
+    figcaption span + span { padding-left: 1em }
+    kbd { min-width: 2.2em; min-height: 2.5em; padding: 0 .5em }
+    kbd :global(svg) { width: 1.1em }
+  }
+  @media (max-width: 23rem) {
+    figcaption span + span { padding-left: 0; border: 0 }
+    .commands { gap: .65em; justify-content: space-between }
+    .commands span:last-child { margin-left: 0 }
+    .commands, figcaption { font-size: min(3.3vw, .95em) }
+    .carousel { width: calc(100% - 32px) }
+  }
+</style>
