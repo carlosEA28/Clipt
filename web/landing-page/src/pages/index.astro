@@ -34,13 +34,13 @@ const links = [
     </header>
     <main>
       <section class="hero">
-        <h1>Paste from the past.</h1>
+        <h1><span>Paste</span> <span>from</span> <span>the</span> <span>past.</span></h1>
         <p>Clipt is a keyboard-first clipboard manager for Linux. Cycle through your history and paste without leaving the app you’re in.</p>
         <a class="button" href={repository}><Icon name="download" size={20} /> Install for Linux</a>
         <Carousel />
       </section>
       <Features />
-      <section class="install">
+      <section class="install" data-reveal>
         <img class="wave" src="/wave.svg" alt="" loading="lazy" />
         <h2>Get Clipt for Linux.</h2>
         <p>Built for Wayland and Hyprland.</p>
@@ -52,6 +52,18 @@ const links = [
       <a href="#top">Back to top <Icon name="up" size={16} /></a>
     </footer>
     <script>
+      // Leave everything readable without JS and play each illustration just once.
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('in-view');
+            observer.unobserve(target);
+          }
+        });
+        document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+      }
+
       const menu = document.querySelector<HTMLElement>('#mobile-nav');
       menu?.addEventListener('click', (event) => {
         if (event.target instanceof HTMLAnchorElement) menu.hidePopover();
@@ -87,7 +99,8 @@ const links = [
     text-wrap: balance;
     padding-inline: 1rem;
   }
-  h1::after {
+  h1 span { display: inline-block }
+  h1 span:last-child::after {
     content: '';
     display: inline-block;
     width: .065em;
@@ -118,8 +131,32 @@ const links = [
   footer { border-top: 1px solid var(--line); min-height: 6.75rem }
   footer .brand { font-size: 1.25rem }
   @media (prefers-reduced-motion: no-preference) {
-    h1::after { animation: blink 1s steps(1) 4 }
+    h1 span { animation: word 600ms var(--ease-out) backwards }
+    h1 span:nth-child(2) { animation-delay: 120ms }
+    h1 span:nth-child(3) { animation-delay: 200ms }
+    h1 span:last-child { animation-delay: 260ms }
+    h1 span:last-child::after { animation: blink 1s steps(1) 600ms 4 }
+    @keyframes word {
+      from { opacity: 0; transform: translateY(.35em) rotate(2deg); filter: blur(5px) }
+    }
     @keyframes blink { 50% { opacity: .3 } }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    header nav a { position: relative }
+    header nav a::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -.35em;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease-out);
+    }
+    header nav a:hover::after { transform: scaleX(1) }
+    .button :global(svg), footer a :global(svg) { transition: transform 200ms var(--ease-out) }
+    .hero .button:hover :global(svg) { transform: translateY(3px) }
+    .install .button:hover :global(svg), footer a:hover :global(svg) { transform: translateY(-3px) }
   }
   @media (max-width: 48rem) {
     header { width: calc(100% - 2.5rem); height: 4.5rem; gap: 1rem }

@@ -8,12 +8,12 @@ const days = ['23', '24', '25', '26'];
 <div class="container">
   <section class="row filters" id="how-it-works" aria-label="How it works">
     <article>
-      <div class="heading">
+      <div class="heading" data-reveal>
         <h2>Search by text</h2>
         <span><kbd>Alt</kbd> <kbd>F</kbd></span>
       </div>
-      <p>Type a word from a command, link or note. Press Enter to paste the selected match.</p>
-      <figure class="panel filter" aria-label="Search results for git">
+      <p data-reveal>Type a word from a command, link or note. Press Enter to paste the selected match.</p>
+      <figure class="panel filter" data-reveal aria-label="Search results for git">
         <div class="search">
           <Icon name="search" size={17} />
           <span>git</span>
@@ -29,12 +29,12 @@ const days = ['23', '24', '25', '26'];
       </figure>
     </article>
     <article>
-      <div class="heading">
+      <div class="heading" data-reveal>
         <h2>Filter by day</h2>
         <span><kbd>Alt</kbd> <kbd>D</kbd></span>
       </div>
-      <p>Remember when you copied it? Pick a day to browse just the clips you saved then.</p>
-      <figure class="panel filter" aria-label="Date filter with December 25 selected">
+      <p data-reveal>Remember when you copied it? Pick a day to browse just the clips you saved then.</p>
+      <figure class="panel filter" data-reveal aria-label="Date filter with December 25 selected">
         <div class="date-title"><Icon name="calendar" />Filter by date <small>Esc</small></div>
         <div class="days">
           {days.map(day => <div class:list={{ selected: day === '25' }}>{day}<span>Dec</span></div>)}
@@ -44,7 +44,7 @@ const days = ['23', '24', '25', '26'];
     </article>
   </section>
   <section class="row" id="shortcuts">
-    <div class="copy">
+    <div class="copy" data-reveal>
       <h2>Set your own shortcuts.</h2>
       <p>Start with Alt + V or choose a shortcut that fits your setup. You can reassign every action in Settings.</p>
       <h3><Icon name="enter" size={20} /> Paste on release</h3>
@@ -53,7 +53,7 @@ const days = ['23', '24', '25', '26'];
     <Preferences panel="commands" />
   </section>
   <section class="row" id="privacy">
-    <div class="copy">
+    <div class="copy" data-reveal>
       <h2>Choose what stays.</h2>
       <p>Keep clips in memory to clear them on shutdown, or save them locally in SQLite to pick up where you left off.</p>
       <h3><Icon name="shield" size={20} /> Keep sensitive clips out</h3>
@@ -101,7 +101,21 @@ const days = ['23', '24', '25', '26'];
     background: #101319;
     margin-bottom: .5em;
   }
-  .search span { border-right: 1px solid var(--accent); padding-right: 2px }
+  .search span {
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-right: 3px;
+  }
+  .search span::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 100%;
+    border-left: 1px solid var(--accent);
+    background: #101319;
+    transform: translateX(calc(100% - 1px));
+  }
   small { margin-left: auto; color: var(--secondary); font: .8em var(--mono) }
   .result {
     justify-content: space-between;
@@ -148,6 +162,23 @@ const days = ['23', '24', '25', '26'];
   }
   h3 :global(svg) { color: var(--accent) }
   h3 + p { font-size: 1rem; margin-top: .75rem; max-width: 27em }
+  @media (prefers-reduced-motion: no-preference) {
+    .in-view .search span::after { animation: type 360ms steps(3) 500ms backwards }
+    @keyframes type { from { transform: translateX(0) } }
+    .in-view .result.selected {
+      animation: match 300ms var(--ease-out) 860ms backwards;
+    }
+    @keyframes match {
+      from { background-color: transparent; box-shadow: none }
+    }
+    .in-view .days .selected {
+      animation: choose 400ms var(--ease-out) 650ms backwards;
+    }
+    @keyframes choose {
+      from { background-color: #21262d; box-shadow: none }
+      35% { transform: scale(.94) }
+    }
+  }
   @media (min-width: 48.01rem) {
     #privacy .copy { order: 1 }
   }

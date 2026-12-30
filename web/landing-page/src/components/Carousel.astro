@@ -6,11 +6,14 @@ import Icon from './Icon.astro';
   <div class="panel carousel">
     <div class="status">
       <span><Icon name="clipboard" size={16} /> Clipboard</span>
-      <span>2 / 25</span>
+      <span><span class="swap"><span aria-hidden="true">1</span><span>2</span></span> / 25</span>
     </div>
     <div class="preview">
       <Icon name="left" size={21} />
-      <code>git rebase -i HEAD~4 --autosquash</code>
+      <code class="swap">
+        <span aria-hidden="true">git stash pop</span>
+        <span>git rebase -i HEAD~4 --autosquash</span>
+      </code>
       <span class="selected"><Icon name="right" size={21} /></span>
     </div>
     <div class="commands">
@@ -58,7 +61,7 @@ import Icon from './Icon.astro';
   .preview { padding: 1.45em 0; color: var(--secondary) }
   code { color: var(--text); font: 1.125em var(--mono); letter-spacing: -.045em }
   .preview > :first-child { margin-inline: .55em }
-  .preview span { justify-content: center; width: 2.375em; height: 2.375em; border-radius: .55em }
+  .preview > span { justify-content: center; width: 2.375em; height: 2.375em; border-radius: .55em }
   .commands {
     border-top: 1px solid #ffffff12;
     gap: 1.6em;
@@ -78,13 +81,34 @@ import Icon from './Icon.astro';
   figcaption span + span { border-left: 1px solid var(--line); padding-left: 2em }
   kbd { font-size: 1em; min-height: 2.85em; min-width: 2.85em; padding: 0 .9em; border-radius: .6em }
   kbd:last-of-type { margin-right: .35em }
+  .swap { display: grid; justify-items: center }
+  .swap > span { grid-area: 1 / 1 }
+  .swap > [aria-hidden] { visibility: hidden }
   @media (prefers-reduced-motion: no-preference) {
     .wave { animation: ripple 4s ease-in-out }
     @keyframes ripple {
       0% { opacity: .35; transform: scaleY(.81) }
       55% { transform: scaleY(1.04) }
     }
-    .carousel { animation: open 500ms var(--ease-out) }
+    .carousel { animation: open 600ms var(--ease-out) 440ms backwards }
+    figcaption { animation: keys 500ms var(--ease-out) 540ms backwards }
+    @keyframes keys { from { opacity: 0; transform: translateY(8px) } }
+
+    /* The selected key, clip and position change on the same beat. */
+    .stage { --cycle: 1.65s }
+    .selected { animation: press 240ms var(--ease-out) var(--cycle) }
+    .swap > [aria-hidden] { animation: previous 220ms ease var(--cycle) backwards }
+    .swap > :last-child { animation: next 400ms var(--ease-out) calc(var(--cycle) + 100ms) backwards }
+    @keyframes press {
+      35% { transform: translateY(2px) scale(.94); background: #54759a }
+    }
+    @keyframes previous {
+      from { visibility: visible }
+      to { visibility: visible; opacity: 0; transform: translateX(-1.5em) }
+    }
+    @keyframes next {
+      from { opacity: 0; transform: translateX(1.5em) }
+    }
     @keyframes open { from { opacity: 0; transform: scale(.96) translateY(8px) } }
   }
   @media (max-width: 48rem) {

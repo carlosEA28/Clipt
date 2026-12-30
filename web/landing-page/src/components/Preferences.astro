@@ -33,15 +33,15 @@ const groups = [
   },
 ];
 ---
-<figure class="panel preferences" aria-label={panel === 'commands' ? 'Example shortcuts' : 'Example settings'}>
+<figure class="panel preferences" data-reveal aria-label={panel === 'commands' ? 'Example shortcuts' : 'Example settings'}>
   <figcaption>{panel === 'commands' ? 'Commands' : 'Settings'} <span>Esc</span></figcaption>
   {panel === 'commands' ? (
     <>
-      {commands.map(([label, ...keys]) => (
+      {commands.map(([label, ...keys], index) => (
         <div class="item">
           {label}
           {label === 'Clear history' && <small>Hold</small>}
-          <span class="keys">{keys.map(key => <kbd>{key}</kbd>)}</span>
+          <span class:list={['keys', { shortcut: index === 0 }]}>{keys.map(key => <kbd>{key}</kbd>)}</span>
         </div>
       ))}
       <div class="warning"><Icon name="lock" size={14} /> Hold Alt + X to confirm clearing history.</div>
@@ -116,6 +116,17 @@ const groups = [
     border-radius: .5em;
   }
   b { font-weight: 450; color: var(--text) }
+  @media (prefers-reduced-motion: no-preference) {
+    .in-view .shortcut kbd { animation: press 400ms var(--ease-out) 600ms }
+    .in-view .shortcut kbd + kbd { animation-delay: 680ms }
+    @keyframes press {
+      35% { transform: translateY(2px); background: #344458; box-shadow: inset 0 0 0 1px #6587ae }
+    }
+    .in-view .on { animation: enable 250ms ease 600ms backwards }
+    .in-view .on::after { animation: toggle 250ms var(--ease-out) 600ms backwards }
+    @keyframes enable { from { background-color: #444b55 } }
+    @keyframes toggle { from { transform: translateX(-1.05em); background-color: #d8dde4 } }
+  }
   @media (max-width: 48rem) {
     .preferences { font-size: clamp(.79rem, 3.6vw, 1rem); padding: 1.35em }
   }
