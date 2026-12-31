@@ -55,9 +55,9 @@ const days = ['23', '24', '25', '26'];
   <section class="row" id="privacy">
     <div class="copy" data-reveal>
       <h2>Choose what stays.</h2>
-      <p>Keep clips in memory to clear them on shutdown, or save them locally in SQLite to pick up where you left off.</p>
+      <p>Keep clips in memory to clear them on shutdown, or store them locally in SQLite at <code>~/.local/share/clipt/history.db</code>. History stays local on your machine.</p>
       <h3><Icon name="shield" size={20} /> Keep sensitive clips out</h3>
-      <p>Skip sensitive content from password managers. Set a history limit and remove duplicate entries automatically.</p>
+      <p>Skip items flagged by password managers or matching secret patterns when privacy filtering is enabled. Set a history limit and remove duplicate entries automatically.</p>
     </div>
     <Preferences panel="settings" />
   </section>
@@ -162,21 +162,23 @@ const days = ['23', '24', '25', '26'];
   }
   h3 :global(svg) { color: var(--accent) }
   h3 + p { font-size: 1rem; margin-top: .75rem; max-width: 27em }
+  .copy code {
+    font: .88em var(--mono);
+    color: #c7d6e9;
+    overflow-wrap: anywhere;
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .in-view .search span::after { animation: type 360ms steps(3) 500ms backwards }
-    @keyframes type { from { transform: translateX(0) } }
     .in-view .result.selected {
-      animation: match 300ms var(--ease-out) 860ms backwards;
+      animation: match 360ms var(--ease-out);
     }
     @keyframes match {
-      from { background-color: transparent; box-shadow: none }
+      50% { box-shadow: inset 0 0 0 1px #9ec6f7 }
     }
     .in-view .days .selected {
-      animation: choose 400ms var(--ease-out) 650ms backwards;
+      animation: choose 360ms var(--ease-out);
     }
     @keyframes choose {
-      from { background-color: #21262d; box-shadow: none }
-      35% { transform: scale(.94) }
+      35% { transform: scale(.96) }
     }
   }
   @media (min-width: 48.01rem) {

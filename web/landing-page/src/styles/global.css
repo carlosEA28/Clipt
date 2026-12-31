@@ -103,19 +103,17 @@ kbd {
   .hero > p { animation: rise 500ms var(--ease-out) 300ms backwards }
   .hero > .button { animation: rise 500ms var(--ease-out) 380ms backwards }
 
-  .heading.in-view, .copy.in-view h2, .install.in-view h2 {
-    animation: rise 600ms var(--ease-out);
+  @keyframes settle {
+    from { transform: translateY(10px) }
   }
-  p.in-view, .copy.in-view p, .install.in-view p {
-    animation: rise 500ms var(--ease-out) 100ms backwards;
+  .heading.in-view, .copy.in-view h2, .install.in-view h2,
+  p.in-view, .copy.in-view p, .install.in-view p,
+  .copy.in-view h3, .install.in-view .button, .install.in-view .details {
+    animation: settle 420ms var(--ease-out);
   }
-  .copy.in-view h3, .install.in-view .button {
-    animation: rise 500ms var(--ease-out) 180ms backwards;
-  }
-  .copy.in-view h3 + p { animation-delay: 240ms }
-  .panel.in-view { animation: unfold 600ms var(--ease-out) }
+  .panel.in-view { animation: unfold 480ms var(--ease-out) }
   @keyframes unfold {
-    from { opacity: 0; transform: translateY(24px) scale(.97) }
+    from { transform: translateY(14px) scale(.985) }
   }
   :is(.hero, .install) > .button:focus-visible { animation: none }
 }

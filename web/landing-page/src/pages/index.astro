@@ -16,17 +16,18 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Clipt is a keyboard-first clipboard manager for Linux. Search your clipboard history, filter by date, and paste without leaving your app." />
+    <meta name="description" content="Clipt is a keyboard-first clipboard manager for Wayland and Hyprland. Search your clipboard history, filter by date, and paste without leaving your app." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Clipt — Clipboard manager for Linux</title>
+    <title>Clipt — Clipboard manager for Wayland and Hyprland</title>
   </head>
   <body id="top">
+    <a class="skip-content" href="#top">Skip to content</a>
     <header>
       <a class="brand" href="#top"><img src="/favicon.svg" alt="" width="28" height="28" />Clipt</a>
       <nav aria-label="Main">
         {links.map(([label, href]) => <a href={href}>{label}</a>)}
       </nav>
-      <a class="github" aria-label="GitHub" href={repository}><Icon name="github" /> GitHub <Icon name="external" size={14} /></a>
+      <a class="github" aria-label="GitHub" href={repository} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub <Icon name="external" size={14} /></a>
       <button type="button" aria-label="Menu" popovertarget="mobile-nav"><Icon name="menu" size={21} /></button>
       <nav id="mobile-nav" aria-label="Mobile" popover>
         {links.map(([label, href]) => <a href={href}>{label}</a>)}
@@ -35,16 +36,38 @@ const links = [
     <main>
       <section class="hero">
         <h1><span>Paste</span> <span>from</span> <span>the</span> <span>past.</span></h1>
-        <p>Clipt is a keyboard-first clipboard manager for Linux. Cycle through your history and paste without leaving the app you’re in.</p>
-        <a class="button" href={repository}><Icon name="download" size={20} /> Install for Linux</a>
+        <p>A keyboard-first clipboard manager for Wayland and Hyprland. Cycle through your history and paste without leaving the app you’re in.</p>
+        <a class="button" href={repository} target="_blank" rel="noopener noreferrer"><Icon name="download" size={20} /> Get the source</a>
         <Carousel />
       </section>
       <Features />
-      <section class="install" data-reveal>
+      <section class="install" id="install" data-reveal>
         <img class="wave" src="/wave.svg" alt="" loading="lazy" />
-        <h2>Get Clipt for Linux.</h2>
-        <p>Built for Wayland and Hyprland.</p>
-        <a class="button" href={repository}><Icon name="github" size={20} /> View on GitHub</a>
+        <h2>Run from source.</h2>
+        <p>Clipt is built with Go and Wails for Wayland and Hyprland. Packaged releases aren't published yet, so the only way to run it today is to build from source.</p>
+        <dl class="panel details">
+          <div>
+            <dt>Compositors</dt>
+            <dd>Wayland &amp; Hyprland (<code>Ctrl+Shift+V</code> / <code>wtype</code> terminal fallback)</dd>
+          </div>
+          <div>
+            <dt>Storage</dt>
+            <dd>Memory-only on shutdown, or local SQLite at <code>~/.local/share/clipt/history.db</code></dd>
+          </div>
+          <div>
+            <dt>Settings</dt>
+            <dd><code>~/.config/clipt/settings.json</code></dd>
+          </div>
+          <div>
+            <dt>Source &amp; status</dt>
+            <dd>Source code lives on GitHub. Packaged releases and license terms are not published yet.</dd>
+          </div>
+          <div>
+            <dt>Build from source</dt>
+            <dd>Clone the repo and build with Go (<code>github.com/carlosEA28/Clipt</code>).</dd>
+          </div>
+        </dl>
+        <a class="button" href={repository} target="_blank" rel="noopener noreferrer"><Icon name="github" size={20} /> View source on GitHub <Icon name="external" size={16} /></a>
       </section>
     </main>
     <footer class="container">
@@ -92,6 +115,25 @@ const links = [
   button, #mobile-nav { display: none }
   .github, .brand { color: var(--text) }
   .brand { font-weight: 650; font-size: 1.5rem; letter-spacing: -0.045em }
+  .skip-content {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .skip-content:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    padding: .5rem 1rem;
+    background: var(--accent);
+    color: #101923;
+    font-weight: 600;
+    border-radius: .5rem;
+    z-index: 50;
+  }
   .hero, .install { text-align: center }
   .hero { padding-top: clamp(4.5rem, 6.2vw, 6rem) }
   h1 {
@@ -128,6 +170,39 @@ const links = [
     opacity: .44;
   }
   .install h2 { font-size: clamp(2.1rem, 4.1vw, 3.75rem) }
+  .details {
+    width: min(40rem, 100% - 2.5rem);
+    margin: 0 auto 2rem;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    display: grid;
+    gap: .875rem;
+  }
+  .details > div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: .5rem 1rem;
+    align-items: baseline;
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+  .details > div + div {
+    border-top: 1px solid #ffffff12;
+    padding-top: .875rem;
+  }
+  .details dt {
+    color: var(--secondary);
+    font: .8125rem var(--mono);
+  }
+  .details dd {
+    margin: 0;
+    color: var(--text);
+  }
+  .details code {
+    font: .85em var(--mono);
+    color: #c7d6e9;
+    overflow-wrap: anywhere;
+  }
   footer { border-top: 1px solid var(--line); min-height: 6.75rem }
   footer .brand { font-size: 1.25rem }
   @media (prefers-reduced-motion: no-preference) {
@@ -135,7 +210,7 @@ const links = [
     h1 span:nth-child(2) { animation-delay: 120ms }
     h1 span:nth-child(3) { animation-delay: 200ms }
     h1 span:last-child { animation-delay: 260ms }
-    h1 span:last-child::after { animation: blink 1s steps(1) 600ms 4 }
+    h1 span:last-child::after { animation: blink 1s steps(1) infinite }
     @keyframes word {
       from { opacity: 0; transform: translateY(.35em) rotate(2deg); filter: blur(5px) }
     }
@@ -188,6 +263,8 @@ const links = [
     h1 { max-width: 10em; margin: auto; font-size: clamp(2.75rem, 11.2vw, 4rem) }
     .hero p { max-width: 27em; margin-block: 1rem 1.5rem }
     .install { padding: 5rem 0 }
+    .details { padding: 1rem 1.25rem }
+    .details > div { grid-template-columns: minmax(0, 1fr); gap: .2rem }
     footer { min-height: 5rem; flex-wrap: wrap }
   }
   @media (max-width: 18rem) {
